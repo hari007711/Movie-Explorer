@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useMemo, memo } from "react";
-import Image from "next/image";
+import React, { memo } from "react";
 import { Movie, Genre } from "@/types/tmdb";
 import { MoveRight } from "lucide-react";
 import Link from "next/link";
-import MoviesCard from "@/components/MoviesCard";
+import dynamic from "next/dynamic";
+import { MoviesGrid } from "@/components/MoviesCard"; 
 
 interface TrendingProps {
   movies: Movie[];
@@ -13,10 +13,12 @@ interface TrendingProps {
   searchQuery?: string;
 }
 
+const MoviesGridVirtualized = dynamic(
+  () => import("@/components/MoviesGridVirtualized"),
+  { ssr: false }
+);
+
 const Trending = ({ movies, genresList, searchQuery }: TrendingProps) => {
-  const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
-
-
   return (
     <div className="bg-[#2b1b14] text-white p-10">
       <div className="flex items-center justify-between ">
@@ -32,7 +34,11 @@ const Trending = ({ movies, genresList, searchQuery }: TrendingProps) => {
           )}
         </Link>
       </div>
-      <MoviesCard movies={movies} genresList={genresList} />
+      {movies.length > 7 ? (
+        <MoviesGridVirtualized movies={movies} genresList={genresList} />
+      ) : (
+        <MoviesGrid movies={movies} genresList={genresList} />
+      )}
     </div>
   );
 };

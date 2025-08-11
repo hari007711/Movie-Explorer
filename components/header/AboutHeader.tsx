@@ -87,13 +87,7 @@ const AboutHeader = ({ path = "" }) => {
             <div className="p-2 border text-[#808080] rounded-lg">
               <Sun className="text-[#808080]" />
             </div>
-            {/* <div className="relative flex-1">
-              <Input
-                placeholder="Search"
-                className="placeholder-lg text-[#808080] h-10.5 w-full pl-10"
-              />
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#808080]" />
-            </div> */}
+           
 
             <Popover open={isOpen} onOpenChange={setIsOpen}>
               <PopoverTrigger asChild>

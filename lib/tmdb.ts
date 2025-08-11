@@ -54,7 +54,7 @@ export const getMovieCredits = async (id: string) => {
   }
 };
 
-export async function getPopularMovies() {
+export async function getPopularMovies(page: number) {
   try {
     const response = await axios.get(`${TMDB_BASE_URL}/movie/popular`, {
       headers: {

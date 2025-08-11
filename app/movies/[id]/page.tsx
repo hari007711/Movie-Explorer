@@ -1,3 +1,5 @@
+
+
 import React from "react";
 import Image from "next/image";
 import {
@@ -11,6 +13,9 @@ import { Button } from "@/components/ui/button";
 import SimilarMovies from "@/components/SimilarMovies";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+
+
 
 const MovieDetailPage = async ({ params }: { params: { id: string } }) => {
   const { id } = params;
@@ -30,7 +35,6 @@ const MovieDetailPage = async ({ params }: { params: { id: string } }) => {
     );
   }
   console.log(recommendedMovies, "recommendedMovies");
-  
 
   const getYear = (dateString: string) => {
     return dateString.split("-")[0];
@@ -69,19 +73,13 @@ const MovieDetailPage = async ({ params }: { params: { id: string } }) => {
         <div className="flex-1">
           <h1 className="text-4xl font-bold mb-4">{movieDetails.title}</h1>
           <p className="text-lg mb-4 italic">{movieDetails.tagline}</p>
-          {/* <p className="text-md font-semibold">
-            {getYear(movieDetails.release_date)}
-          </p>
-          <div className="flex items-center justify-center md:justify-start gap-2 text-xl font-bold text-yellow-400">
-            {movieDetails.vote_average.toFixed(1)}/10
-          </div> */}
+         
           <div className="flex items-center gap-4 text-[#a98a75] mb-4">
             <ul className="list-disc list-inside">
               <li className="text-lg font-semibold">
                 {getYear(movieDetails.release_date)}
               </li>
             </ul>
-            {/* <span className="text-xl font-bold text-white">|</span> */}
             <ul className="list-disc list-inside">
               <li className="text-lg font-semibold ">
                 {movieDetails.vote_average.toFixed(1)}/10
@@ -135,15 +133,7 @@ const MovieDetailPage = async ({ params }: { params: { id: string } }) => {
             Recommended Movies
           </h1>
           <SimilarMovies movies={recommendedMovies.slice(0, 5)} />
-          {/* <p className="text-md font-semibold">
-            Release Date: {movieDetails.release_date}
-          </p> */}
-          {/* <p className="text-md font-semibold mt-2">
-            Rating: {movieDetails.vote_average.toFixed(1)}
-          </p> */}
-          {/* <p className="text-md font-semibold mt-2">
-            Duration: {movieDetails.runtime} minutes
-          </p> */}
+          
         </div>
       </div>
     </div>
