@@ -16,12 +16,6 @@ interface TrendingProps {
 const Trending = ({ movies, genresList, searchQuery }: TrendingProps) => {
   const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
-  const genreMap = useMemo(() => {
-    return genresList.reduce((map: { [key: number]: string }, genre: Genre) => {
-      map[genre.id] = genre.name;
-      return map;
-    }, {});
-  }, [genresList]);
 
   return (
     <div className="bg-[#2b1b14] text-white p-10">

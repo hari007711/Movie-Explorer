@@ -12,7 +12,6 @@ export async function getTrendingMovies() {
         "Content-Type": "application/json;charset=utf-8",
       },
     });
-    console.log(response, "rrrrrrrr");
 
     return response.data.results;
   } catch (error) {
