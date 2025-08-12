@@ -12,7 +12,6 @@ interface SimilarProps {
 const SimilarMovies = ({ movies }: SimilarProps) => {
   const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
-  console.log(movies, "ddddd");
 
   return (
     <div className=" bg-[#2b1b14] text-white mb-10">

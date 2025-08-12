@@ -25,18 +25,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#2b1b14]`}
       >
-        {/* <ThemeProvider
+        <ThemeProvider
           attribute="data-theme" // Change this line
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
-        > */}
-        {children}
-        {/* </ThemeProvider> */}
+        >
+          {children}
+        </ThemeProvider>
         <Toaster position="top-center" richColors />
       </body>
     </html>

@@ -28,7 +28,6 @@ const Dashboard = ({
   const searchParams = useSearchParams();
   const type = searchParams.get("type");
 
-  console.log("trendingMovies", trendingMovies);
 
   if (searchQuery) {
     return (

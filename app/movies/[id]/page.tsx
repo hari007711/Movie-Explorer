@@ -34,23 +34,20 @@ const MovieDetailPage = async ({ params }: { params: { id: string } }) => {
       </div>
     );
   }
-  console.log(recommendedMovies, "recommendedMovies");
 
   const getYear = (dateString: string) => {
     return dateString.split("-")[0];
   };
 
-  console.log(movieDetails, "movieDetails");
 
   const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
-  console.log(similarMovies, "similarMovies");
 
   return (
     <div className="p-8 bg-[#2b1b14] text-white min-h-screen">
       <AboutHeader />
       <div className="pt-15 md:flex-row gap-8">
-        <div className="pb-5 flex justify-end">
+        <div className="pb-5 flex justify-start">
           <Link href="/dashboard">
             <Button className="bg-orange-600 hover:bg-orange-700 text-black font-semibold rounded-md cursor-pointer">
               <ArrowLeft />

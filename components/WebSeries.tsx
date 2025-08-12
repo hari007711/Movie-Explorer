@@ -20,7 +20,6 @@ const WebSeries = async () => {
     {}
   );
 
-  console.log(popularTVSeries, "trendingMovies");
 
   return (
     <div className=" bg-[#2b1b14] text-white ">

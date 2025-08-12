@@ -1,7 +1,9 @@
+
+
 "use client";
 
-import { Moon, Play, Search, Sun, User, UserRound } from "lucide-react";
-import React, { useRef, useEffect, useState } from "react";
+import { Play, Search, Sun, UserRound } from "lucide-react";
+import React, { useRef, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ThemeToggle } from "../ThemeToggle";
@@ -42,13 +44,16 @@ const Header = ({ path = "" }) => {
     { name: "New & Popular", href: "/dashboard?type=popular" },
   ];
 
-  const isActive = (href: string) => {
-    const linkPath = href.split("?")[0];
-    const linkQuery = href.split("?")[1] || "";
-    return pathname === linkPath && searchParams.toString() === linkQuery;
-  };
+  const isActive = useCallback(
+    (href: string) => {
+      const linkPath = href.split("?")[0];
+      const linkQuery = href.split("?")[1] || "";
+      return pathname === linkPath && searchParams.toString() === linkQuery;
+    },
+    [pathname, searchParams]
+  );
 
-  const handleSignOut = async () => {
+  const handleSignOut = useCallback(async () => {
     const { error } = await supabase.auth.signOut();
     if (error) {
       console.error("Error signing out:", error.message);
@@ -56,10 +61,14 @@ const Header = ({ path = "" }) => {
       toast.success("Signed Out Successfully");
       router.push("/");
     }
-  };
+  }, [router]);
+
+  const handleSearchChange = useCallback((e: any) => {
+    setSearchTerm(e.target.value);
+  }, []); 
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#2b1b14] p-4 shadow-md border-b border-[#444]">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#2b1b14]  p-4 shadow-md border-b border-[#444] ">
       <nav>
         <div className="flex h-7vh items-center justify-between gap-2 px-4">
           <div className="flex justify-between">
@@ -89,15 +98,13 @@ const Header = ({ path = "" }) => {
             </div>
           </div>
           <div className="flex justify-between w-100 gap-5 items-center">
-            <div className="p-2 border text-[#808080] rounded-lg">
-              <Sun className="text-[#808080]" />
-            </div>
+          
             <div className="relative flex-1">
               <Input
                 placeholder="Search"
                 className="placeholder-lg text-[#808080] h-10.5 w-full pl-10"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => handleSearchChange(e)} 
               />
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#808080]" />
             </div>

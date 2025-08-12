@@ -29,9 +29,6 @@ const DashboardCarousel = ({ trendingMovies }: { trendingMovies: Movie[] }) => {
     return `${day}-${month}-${year}`;
   };
 
-  console.log(trendingMovies,"ppppppppp");
-  
-
   return (
     <div className="py-8 bg-[#2b1b14] ">
       <div className="pt-15">
@@ -62,7 +59,7 @@ const DashboardCarousel = ({ trendingMovies }: { trendingMovies: Movie[] }) => {
                     )}
                   </div>
                   <div className="flex flex-col gap-4 text-center md:text-left justify-center h-full ml-15">
-                    <h2 className="text-5xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                    <h2 className="h-15 text-5xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
                       {movie.title}
                     </h2>
                     <p className="text-lg text-gray-300 font-semibold">

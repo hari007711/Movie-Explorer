@@ -11,16 +11,15 @@ interface TrendingProps {
 }
 
 const MoviesGrid = dynamic(
-  () => import("./MoviesCard").then((mod) => mod.MoviesGrid), // This targets the named export
+  () => import("./MoviesCard").then((mod) => mod.MoviesGrid),
   {
     ssr: false,
   }
 );
 
-
 const Popular = ({ movies, genresList }: TrendingProps) => {
   return (
-    <div className="py-8 bg-[#2b1b14] text-white p-10">
+    <div className="py-8 bg-[#2b1b14] text-white p-10 ">
       <div className="flex items-center justify-between ">
         <h1 className="text-3xl font-bold mb-6">Popular Movies</h1>
         <Link href={"/dashboard?type=popular"}>
@@ -34,7 +33,7 @@ const Popular = ({ movies, genresList }: TrendingProps) => {
           )}
         </Link>
       </div>
-      <Suspense fallback={<div>Loading Movies...</div>}>
+      <Suspense fallback={<div className="bg-white">Loading Movies...</div>}>
         <MoviesGrid movies={movies} genresList={genresList} />
       </Suspense>
     </div>
